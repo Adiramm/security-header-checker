@@ -1,0 +1,14 @@
+# AI Notes
+
+I used Claude Code (Anthropic) as a pair programmer for this assessment. This file records where AI was used and what I changed, fixed or decided myself.
+
+## Log
+
+### Project setup
+- **AI:** Suggested creating the project with the official `composer` Docker image, since I had no PHP installed locally. When `create-project` failed with a 300-second unzip timeout, it diagnosed the cause (Windows-to-WSL bind mount slowness) and suggested finishing with `composer install` and a higher `COMPOSER_PROCESS_TIMEOUT` instead of starting over.
+- **Me:** Ran each command, set up the separate git repo, and switched commits to my GitHub noreply email.
+- **Note:** `AGENTS.md` and `CLAUDE.md` come from the Laravel 13 skeleton (Laravel Boost bootstrap text), not from me. I chose to keep them unchanged and did not install Boost.
+
+### Docker setup (`Dockerfile`, `compose.yaml`, `docker/entrypoint.sh`, `.dockerignore`)
+- **AI:** Wrote the first version of these files and explained each line.
+- **Me:** _(fill in: what you checked, changed or fixed after testing)_
