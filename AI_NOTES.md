@@ -16,3 +16,7 @@ I used Claude Code (Anthropic) as a pair programmer for this assessment. This fi
 ### Scans table and model (`create_scans_table` migration, `app/Models/Scan.php`)
 - **AI:** Generated both files with Artisan, chose the columns, and tested the UUID, the JSON column and the blocked fields against PostgreSQL.
 - **Me:** _(fill in: what you tried in Tinker, and anything you changed)_
+
+### URL form and validation (`StoreScanRequest`, `ScanController`, `routes/web.php`, `resources/views`, `public/css/app.css`)
+- **AI:** Wrote the Form Request, controller, routes, page and styling, then tested 13 valid, invalid and tampered submissions.
+- **Me:** _(fill in: what you tested in the browser, and anything you changed)_
