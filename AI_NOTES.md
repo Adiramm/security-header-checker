@@ -12,3 +12,7 @@ I used Claude Code (Anthropic) as a pair programmer for this assessment. This fi
 ### Docker setup (`Dockerfile`, `compose.yaml`, `docker/entrypoint.sh`, `.dockerignore`)
 - **AI:** Wrote the first version of these files and explained each line.
 - **Me:** _(fill in: what you checked, changed or fixed after testing)_
+
+### Scans table and model (`create_scans_table` migration, `app/Models/Scan.php`)
+- **AI:** Generated both files with Artisan, chose the columns, and tested the UUID, the JSON column and the blocked fields against PostgreSQL.
+- **Me:** _(fill in: what you tried in Tinker, and anything you changed)_
