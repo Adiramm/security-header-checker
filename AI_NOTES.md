@@ -20,3 +20,7 @@ I used Claude Code (Anthropic) as a pair programmer for this assessment. This fi
 ### URL form and validation (`StoreScanRequest`, `ScanController`, `routes/web.php`, `resources/views`, `public/css/app.css`)
 - **AI:** Wrote the Form Request, controller, routes, page and styling, then tested 13 valid, invalid and tampered submissions.
 - **Me:** _(fill in: what you tested in the browser, and anything you changed)_
+
+### Scanner and SSRF protection (`app/Services/HeaderScanner.php`, `ScanController`, scan list)
+- **AI:** Wrote the scanner, including the timeout, the redirect handling and the block on internal addresses. Tested it against real sites, broken sites and 17 internal addresses, with a local server to confirm that nothing reached it.
+- **Me:** _(fill in: what you scanned, and anything you changed)_

@@ -35,6 +35,7 @@
             <thead>
                 <tr>
                     <th scope="col">Web address</th>
+                    <th scope="col">Result</th>
                     <th scope="col">Submitted (UTC)</th>
                 </tr>
             </thead>
@@ -42,6 +43,13 @@
                 @foreach ($scans as $scan)
                     <tr>
                         <td class="url">{{ $scan->url }}</td>
+                        <td>
+                            @if ($scan->status_code)
+                                Status {{ $scan->status_code }}, {{ count(array_filter($scan->headers, 'is_string')) }} of {{ count($scan->headers) }} headers
+                            @else
+                                {{ $scan->error ?? 'Not scanned' }}
+                            @endif
+                        </td>
                         <td>{{ $scan->created_at->format('j M Y, H:i') }}</td>
                     </tr>
                 @endforeach
