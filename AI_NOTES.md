@@ -28,3 +28,7 @@ I used Claude Code (Anthropic) as a pair programmer for this assessment. This fi
 ### Grading (`app/Services/HeaderGrader.php`)
 - **AI:** Suggested the points and grade boundaries, explained the trade-offs, wrote the code and tested 15 cases.
 - **Me:** Decided that a site without a Content-Security-Policy can't get better than a C. The AI had recommended allowing a B.
+
+### Detail page, tests and README (`scans/show.blade.php`, `tests/`, `phpunit.xml`, `README.md`)
+- **AI:** Built the detail page, installed Pest and wrote the tests. Found that the settings in `compose.yaml` made tests use the real database, and fixed it in `phpunit.xml`. Broke the code on purpose in three ways to check that the tests fail. Drafted the README.
+- **Me:** _(fill in: what you checked, and anything you changed)_
