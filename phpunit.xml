@@ -18,6 +18,10 @@
         </include>
     </source>
     <php>
+        <!-- Laravel reads $_SERVER first, so these beat the variables in compose.yaml and keep tests off the real database -->
+        <server name="APP_ENV" value="testing"/>
+        <server name="DB_CONNECTION" value="sqlite"/>
+        <server name="DB_DATABASE" value=":memory:"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>

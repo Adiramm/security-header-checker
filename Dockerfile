@@ -19,6 +19,10 @@ RUN composer dump-autoload --optimize \
     && chown www-data:www-data /app \
     && chown -R www-data:www-data storage bootstrap/cache
 
+# Pest keeps its cache inside vendor, which the app user can't write to
+RUN mkdir -p vendor/pestphp/pest/.temp vendor/pestphp/pest-plugin-mutate/.temp \
+    && chown www-data:www-data vendor/pestphp/pest/.temp vendor/pestphp/pest-plugin-mutate/.temp
+
 USER www-data
 EXPOSE 8000
 
