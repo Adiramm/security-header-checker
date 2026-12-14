@@ -86,7 +86,7 @@ a {
 nav {
     display: flex;
     gap: 1rem;
-    margin-top: 1rem;
+    margin: 1rem 0;
 }
 
 .error {
@@ -115,4 +115,32 @@ td {
 
 .url {
     overflow-wrap: anywhere;
+}
+
+tbody th {
+    font-weight: 600;
+}
+
+code {
+    display: block;
+    max-height: 8rem;
+    overflow-y: auto;
+    font-size: 0.875rem;
+}
+
+dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2.5rem;
+    margin: 1.5rem 0 1rem;
+}
+
+dt {
+    color: var(--muted);
+}
+
+dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
 }

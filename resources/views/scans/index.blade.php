@@ -2,10 +2,6 @@
     <h1>Security Header Checker</h1>
     <p>Enter a web address to check which security headers the site sends.</p>
 
-    @if (session('status'))
-        <p class="notice" role="status">{{ session('status') }}</p>
-    @endif
-
     <form method="POST" action="{{ route('scans.store') }}">
         @csrf
         <label for="url">Web address</label>
@@ -43,7 +39,7 @@
             <tbody>
                 @foreach ($scans as $scan)
                     <tr>
-                        <td class="url">{{ $scan->url }}</td>
+                        <td class="url"><a href="{{ route('scans.show', $scan) }}">{{ $scan->url }}</a></td>
                         <td>{{ $scan->grade ?? 'None' }}</td>
                         <td>
                             @if ($scan->status_code)
