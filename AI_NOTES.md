@@ -24,3 +24,7 @@ I used Claude Code (Anthropic) as a pair programmer for this assessment. This fi
 ### Scanner and SSRF protection (`app/Services/HeaderScanner.php`, `ScanController`, scan list)
 - **AI:** Wrote the scanner, including the timeout, the redirect handling and the block on internal addresses. Tested it against real sites, broken sites and 17 internal addresses, with a local server to confirm that nothing reached it.
 - **Me:** _(fill in: what you scanned, and anything you changed)_
+
+### Grading (`app/Services/HeaderGrader.php`)
+- **AI:** Suggested the points and grade boundaries, explained the trade-offs, wrote the code and tested 15 cases.
+- **Me:** Decided that a site without a Content-Security-Policy can't get better than a C. The AI had recommended allowing a B.

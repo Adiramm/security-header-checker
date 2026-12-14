@@ -13,16 +13,9 @@ use Illuminate\Support\Facades\Http;
 
 class HeaderScanner
 {
-    public const HEADERS = [
-        'Strict-Transport-Security',
-        'Content-Security-Policy',
-        'X-Frame-Options',
-        'X-Content-Type-Options',
-        'Referrer-Policy',
-        'Permissions-Policy',
-    ];
-
     private const MAX_REDIRECTS = 5;
+
+    public function __construct(private HeaderGrader $grader) {}
 
     /**
      * Fetch the scan's URL and save the results, or the reason it failed.
@@ -34,6 +27,7 @@ class HeaderScanner
 
             $scan->status_code = $response->status();
             $scan->headers = $this->readHeaders($response);
+            $scan->grade = $this->grader->grade($scan->headers);
         } catch (DomainException $e) {
             $scan->error = $e->getMessage();
         } catch (HttpClientException|MalformedUriException) {
@@ -99,7 +93,7 @@ class HeaderScanner
     {
         $headers = [];
 
-        foreach (self::HEADERS as $name) {
+        foreach (array_keys(HeaderGrader::POINTS) as $name) {
             // mb_scrub because JSON can't store invalid UTF-8
             $headers[$name] = $response->hasHeader($name) ? mb_scrub($response->header($name)) : null;
         }
