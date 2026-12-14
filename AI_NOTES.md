@@ -11,19 +11,19 @@ I used Claude Code (Anthropic) as a pair programmer for this assessment. This fi
 
 ### Docker setup (`Dockerfile`, `compose.yaml`, `docker/entrypoint.sh`, `.dockerignore`)
 - **AI:** Wrote the first version of these files and explained each line.
-- **Me:** _(fill in: what you checked, changed or fixed after testing)_
+- **Me:** Asked why the project uses Docker and ran the setup on my PC. I didn't change these files.
 
 ### Scans table and model (`create_scans_table` migration, `app/Models/Scan.php`)
 - **AI:** Generated both files with Artisan, chose the columns, and tested the UUID, the JSON column and the blocked fields against PostgreSQL.
-- **Me:** _(fill in: what you tried in Tinker, and anything you changed)_
+- **Me:** I didn't change this part. I'm still learning how Laravel models work.
 
 ### URL form and validation (`StoreScanRequest`, `ScanController`, `routes/web.php`, `resources/views`, `public/css/app.css`)
 - **AI:** Wrote the Form Request, controller, routes, page and styling, then tested 13 valid, invalid and tampered submissions.
-- **Me:** _(fill in: what you tested in the browser, and anything you changed)_
+- **Me:** Submitted a real address through the form and saw it saved in the list.
 
 ### Scanner and SSRF protection (`app/Services/HeaderScanner.php`, `ScanController`, scan list)
 - **AI:** Wrote the scanner, including the timeout, the redirect handling and the block on internal addresses. Tested it against real sites, broken sites and 17 internal addresses, with a local server to confirm that nothing reached it.
-- **Me:** _(fill in: what you scanned, and anything you changed)_
+- **Me:** I didn't change this part. I'm studying how the SSRF protection works.
 
 ### Grading (`app/Services/HeaderGrader.php`)
 - **AI:** Suggested the points and grade boundaries, explained the trade-offs, wrote the code and tested 15 cases.
@@ -31,4 +31,4 @@ I used Claude Code (Anthropic) as a pair programmer for this assessment. This fi
 
 ### Detail page, tests and README (`scans/show.blade.php`, `tests/`, `phpunit.xml`, `README.md`)
 - **AI:** Built the detail page, installed Pest and wrote the tests. Found that the settings in `compose.yaml` made tests use the real database, and fixed it in `phpunit.xml`. Broke the code on purpose in three ways to check that the tests fail. Drafted the README.
-- **Me:** _(fill in: what you checked, and anything you changed)_
+- **Me:** I didn't change this part. I'm studying what each test checks.
